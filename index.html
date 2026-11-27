@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Registration System</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+  body{background:#f0f2f5;padding:20px}
+  .container{max-width:900px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .card{background:#fff;padding:25px;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+  h1{grid-column:1/-1;text-align:center;color:#6c5ce7;margin-bottom:10px}
+  h2{margin-bottom:15px;color:#2d3436}
+  label{display:block;margin:12px 0 5px;font-weight:bold;font-size:14px}
+  input,select{width:100%;padding:11px;border:1px solid #dfe6e9;border-radius:8px;outline:none}
+  input:focus,select:focus{border-color:#6c5ce7}
+  .error{color:red;font-size:12px;display:none}
+  button{width:100%;padding:12px;margin-top:18px;background:#6c5ce7;color:#fff;border:none;border-radius:8px;font-size:16px;cursor:pointer}
+  button:hover{background:#5a4bd1}
+  .success{background:#dfe6e9;background:#00b894;color:#fff;padding:10px;border-radius:8px;text-align:center;margin-top:12px;display:none}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{padding:10px;border-bottom:1px solid #eee;text-align:left}
+  th{background:#f8f9fa}
+  .delete{background:#d63031;padding:5px 10px;font-size:12px;width:auto;margin:0}
+  .search{margin-bottom:12px}
+  @media(max-width:700px){.container{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<h1>🎯 Quiz Registration System</h1>
+
+<div class="container">
+  <!-- REGISTRATION FORM -->
+  <div class="card">
+    <h2>Register for Quiz</h2>
+    <form id="quizForm">
+      <label>Full Name</label>
+      <input type="text" id="name" placeholder="Enter your name" required>
+      <span class="error" id="nameError">Name must be at least 3 characters</span>
+
+      <label>Email</label>
+      <input type="email" id="email" placeholder="example@gmail.com" required>
+
+      <label>Phone Number</label>
+      <input type="tel" id="phone" placeholder="10-digit number" maxlength="10" required>
+      <span class="error" id="phoneError">Enter valid 10-digit number</span>
+
+      <label>Quiz Category</label>
+      <select id="category" required>
+        <option value="">Select Category</option>
+        <option value="General Knowledge">General Knowledge</option>
+        <option value="Science">Science</option>
+        <option value="Maths">Maths</option>
+        <option value="Computer">Computer</option>
+        <option value="Sports">Sports</option>
+      </select>
+
+      <label>Quiz Date</label>
+      <input type="date" id="date" required>
+
+      <button type="submit">Register Now</button>
+      <div class="success" id="successMsg">Registered Successfully!</div>
+    </form>
+  </div>
+
+  <!-- REGISTERED LIST -->
+  <div class="card">
+    <h2>Registered Students (<span id="count">0</span>)</h2>
+    <input type="text" id="search" class="search" placeholder="Search by name / category...">
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr><th>Name</th><th>Category</th><th>Date</th><th>Action</th></tr>
+        </thead>
+        <tbody id="userList"></tbody>
+      </table>
+    </div>
+    <button id="clearAll" style="background:#636e72">Clear All</button>
+  </div>
+</div>
+
+<script>
+  let users = JSON.parse(localStorage.getItem("quizUsers")) || [];
+
+  const form = document.getElementById("quizForm");
+  const userList = document.getElementById("userList");
+  const count = document.getElementById("count");
+
+  function renderUsers(filter = "") {
+    userList.innerHTML = "";
+    let filtered = users.filter(u =>
+      u.name.toLowerCase().includes(filter.toLowerCase()) ||
+      u.category.toLowerCase().includes(filter.toLowerCase())
+    );
+    count.textContent = users.length;
+    if (filtered.length === 0) {
+      userList.innerHTML = `<tr><td colspan="4" style="text-align:center">No registrations yet</td></tr>`;
+      return;
+    }
+    filtered.forEach((u, index) => {
+      userList.innerHTML += `
+        <tr>
+          <td><b>${u.name}</b><br><small>${u.email}</small></td>
+          <td>${u.category}</td>
+          <td>${u.date}</td>
+          <td><button class="delete" onclick="deleteUser(${index})">Delete</button></td>
+        </tr>`;
+    });
+  }
+
+  form.addEventListener("submit", function(e) {
+    e.preventDefault();
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let phone = document.getElementById("phone").value.trim();
+    let category = document.getElementById("category").value;
+    let date = document.getElementById("date").value;
+
+    // Validation
+    if (name.length < 3) {
+      document.getElementById("nameError").style.display = "block";
+      return;
+    } else {
+      document.getElementById("nameError").style.display = "none";
+    }
+    if (!/^[0-9]{10}$/.test(phone)) {
+      document.getElementById("phoneError").style.display = "block";
+      return;
+    } else {
+      document.getElementById("phoneError").style.display = "none";
+    }
+    if (users.some(u => u.email === email)) {
+      alert("This email is already registered!");
+      return;
+    }
+
+    users.push({ name, email, phone, category, date });
+    localStorage.setItem("quizUsers", JSON.stringify(users));
+    renderUsers();
+    form.reset();
+
+    let msg = document.getElementById("successMsg");
+    msg.style.display = "block";
+    setTimeout(() => msg.style.display = "none", 2500);
+  });
+
+  function deleteUser(index) {
+    if (confirm("Delete this registration?")) {
+      users.splice(index, 1);
+      localStorage.setItem("quizUsers", JSON.stringify(users));
+      renderUsers();
+    }
+  }
+
+  document.getElementById("search").addEventListener("input", (e) => {
+    renderUsers(e.target.value);
+  });
+
+  document.getElementById("clearAll").addEventListener("click", () => {
+    if (confirm("Clear all registrations?")) {
+      users = [];
+      localStorage.removeItem("quizUsers");
+      renderUsers();
+    }
+  });
+
+  renderUsers();
+</script>
+</body>
+</html>
