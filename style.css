@@ -1,0 +1,130 @@
+/* style.css - Quiz Registration System */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+  min-height: 100vh;
+  padding: 20px;
+  color: #2d3436;
+}
+
+h1 {
+  text-align: center;
+  color: #fff;
+  font-size: 32px;
+  margin-bottom: 25px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.container {
+  max-width: 950px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+/* Card Design */
+.card {
+  background: #fff;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.card h2 {
+  font-size: 20px;
+  margin-bottom: 15px;
+  color: #2d3436;
+  border-left: 5px solid #6c5ce7;
+  padding-left: 10px;
+}
+
+/* Form */
+label {
+  display: block;
+  margin: 14px 0 6px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+input, select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid #dfe6e9;
+  border-radius: 10px;
+  outline: none;
+  font-size: 14px;
+  transition: 0.2s;
+  background: #f9f9ff;
+}
+
+input:focus, select:focus {
+  border-color: #6c5ce7;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.15);
+}
+
+.error {
+  color: #d63031;
+  font-size: 12px;
+  margin-top: 4px;
+  display: none;
+}
+
+.success {
+  background: #00b894;
+  color: #fff;
+  padding: 11px;
+  border-radius: 10px;
+  text-align: center;
+  margin-top: 14px;
+  font-weight: 600;
+  display: none;
+}
+
+/* Buttons */
+button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 18px;
+  background: #6c5ce7;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #5a4bd1;
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+#clearAll {
+  background: #636e72;
+}
+
+#clearAll:hover {
+  background: #2d3436;
+}
+
+.delete {
+  background: #d63031;
+  padding: 6px 12px;
+  font-size: 12px;
+  width: auto;
+ 
